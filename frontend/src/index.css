@@ -29,7 +29,7 @@ a {
 }
 
 a:hover {
-  color: #FFFC52;
+  color: #C87CF5;
 }
 
 .container {
@@ -55,7 +55,9 @@ a:hover {
 
 #logo {
   display: block;
-  width: 400px;
+  width: 10em;
+  padding: 15px 0;
+  margin: 0 5em;
 }
 
 .navbar ul li {
@@ -69,8 +71,8 @@ a:hover {
 
 
 #root {
-  background: url("./assets/first_draft.jpg") no-repeat center center/cover;
-  min-height: 85vh;
+  background: url("./assets/sol_city_staking.png") no-repeat center center/cover;
+  min-height: 78vh;
 }
 
 
@@ -309,11 +311,11 @@ a:hover {
     display: block;
   }
 
-  #root {
+  /* #root {
     background: url("./assets/Heads.PNG")center center/cover;
     background-size: 85px;
     min-height: 85vh;
-  }
+  } */
 
   #overlay {
     opacity: 0.9;
