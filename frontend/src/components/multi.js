@@ -13,7 +13,7 @@ export async function unstakeAll(nfts, walletAddress, signature) {
         signature: bs58.encode(signature)
     }
 
-    let response = await fetch('https://staking.junglejuice.art/api/nfts/unstakeAll', {
+    let response = await fetch('http://localhost:3001/api/nfts/unstakeAll', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -36,7 +36,7 @@ export async function redeemAll(nfts, walletAddress, signature) {
          signature: bs58.encode(signature)
      }
 
-    let response = await fetch('https://staking.junglejuice.art/api/nfts/redeemAll', {
+    let response = await fetch('http://localhost:3001/api/nfts/redeemAll', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -53,7 +53,7 @@ export async function allStake(nfts, walletAddress, signature) {
      data.push({wallet: walletAddress, mint: nft[1], tokenacc: tokenacc.toString()});
     }
     
-    let response = await fetch('https://staking.junglejuice.art/api/nfts/stakeAll', {
+    let response = await fetch('http://localhost:3001/api/nfts/stakeAll', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

@@ -1,6 +1,6 @@
 module.exports = app => {
-    const users = require("./controller");
-    const multi = require('./multi.controller');
+    const users = require("../controllers/nft.controller");
+    const multi = require('../controllers/multi.controller');
     var router = require("express").Router()
     router.post("/stake", users.stake)
     router.get('/mypunks/:id', users.mypunks)

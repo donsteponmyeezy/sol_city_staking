@@ -129,3 +129,4 @@ dist
 
 /server/spl.json
 /server/data.json
+app/config/id.json

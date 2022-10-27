@@ -21,7 +21,7 @@ async function unstake(event, tokenAddress, walletAddress) {
         signature: bs58.encode(signature)
     }
 
-    let response = await fetch('https://staking.junglejuice.art/api/nfts/unstake', {
+    let response = await fetch('http://localhost:3001/api/nfts/unstake', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -45,7 +45,7 @@ async function redeem(event, tokenAddress, walletAddress) {
         signature: bs58.encode(signature)
     }
 
-    let response = await fetch('https://staking.junglejuice.art/api/nfts/redeem', {
+    let response = await fetch('http://localhost:3001/api/nfts/redeem', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

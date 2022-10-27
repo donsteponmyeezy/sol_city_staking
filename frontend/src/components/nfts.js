@@ -71,7 +71,7 @@ function Walletconnected() {
     useEffect(() => {
         async function fetchStake() {
             let address = wallet.publicKey.toString();
-            let res = await fetch(`https://staking.junglejuice.art/api/nfts/mypunks/${address}`);
+            let res = await fetch(`http://localhost:3001/api/nfts/mypunks/${address}`);
             res = await res.json();
             console.log(res);
             setStaked(res);
@@ -114,7 +114,7 @@ async function stake(event, tokenAddress, walletAddress) {
         tokenacc: tokenacc.toString(),
         signature: bs58.encode(signature)
     }
-    const response = await fetch('https://staking.junglejuice.art/api/nfts/stake', {
+    const response = await fetch('http://localhost:3001/api/nfts/stake', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

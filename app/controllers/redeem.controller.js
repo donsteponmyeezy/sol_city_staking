@@ -1,19 +1,20 @@
-const db = require("./index");
+const db = require("../modals");
 const Users = db.users;
 const { createAssociatedTokenAccountInstruction, createTransferInstruction, TOKEN_PROGRAM_ID } = require("@solana/spl-token");
 const web3 = require('@solana/web3.js');
-const pear = require('./spl.json');
+const pear = require('../config/id.json');
 const walletKeyPair = web3.Keypair.fromSecretKey(new Uint8Array(pear));
 const SPL_ASSOCIATED_TOKEN_ACCOUNT_PROGRAM_ID = new web3.PublicKey('ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL');
-const connection = new web3.Connection("https://solana--mainnet.datahub.figment.io/apikey/3ef0bc3f0912b495c5b9da8e016a03ba", 'finalized');
+
 
 exports.sendToken = async function (userWallet, amount) {
+    const connection = new web3.Connection("https://solana-mainnet.g.alchemy.com/v2/LJJb6nEP_ysBFA6h3NitfeSnNgfxsbuz", 'confirmed');
     const mintPublicKey = new web3.PublicKey('8pakwRrkBqcTAYKEwZPUNKvc2K5h3ygL22eZrWCyDEKu');
     const destPublicKey = new web3.PublicKey(userWallet);
     const fromTokenAccount = new web3.PublicKey('5k2pa1PBKM6ZFgQtJLNKD2CxYyc9GumV7ZY2x2T5upAv');
 
     //web3.clusterApiUrl('mainnet-beta')
-    
+
     try {
         //check if user has a token account already
         const destTokenAccounts = await connection.getParsedTokenAccountsByOwner(destPublicKey, { programId: TOKEN_PROGRAM_ID });
@@ -68,7 +69,7 @@ exports.sendToken = async function (userWallet, amount) {
             signature: signature,
         }, 'confirmed');
         console.log(signature);
-       
+
     } catch (e) {
         console.log(e);
         await sendToken(userWallet, amount);
