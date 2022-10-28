@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { getAssociatedTokenAddress } from '@solana/spl-token'
-import { Metaplex } from "@metaplex-foundation/js";
 import { useWallet, useConnection } from "@solana/wallet-adapter-react";
+import { PublicKey } from "@solana/web3.js";
 import './multi';
 import UnstakePopup from './unstakePopup';
 import solpunktoken from '../assets/Heads.PNG';
@@ -17,80 +17,36 @@ export default function Nfts() {
 
 function Walletconnected() {
     const wallet = useWallet();
-    const { signMessage } = useWallet();
+    const { publicKey, signMessage } = useWallet();
     const [nfts, setNfts] = useState(null);
     const [staked, setStaked] = useState(null);
     const { connection } = useConnection();
     const [timestamp, setTimestamp] = useState(null);
     const [seen, setSeen] = useState(0);
-    let list = null;
-
-    if (nfts !== null) {
-        list = nfts.map((nft, index) => {
-            for (const ele of staked) {
-                if (ele.mint === nft[1].toString()) {
-
-                    let difftime = (timestamp - ele.time) / 1000;
-                    let timeholder = difftime;
-                    let days = Math.floor(timeholder / 60 / 60 / 24);
-                    timeholder -= days  * 60 * 60 * 24;
-                    let hours = Math.floor(timeholder / 60 / 60);
-                    timeholder -= hours * 60 * 60;
-                    let minutes = Math.floor(timeholder / 60);
-                    let seconds = Math.floor(difftime % 60);
-                    return (
-                        <div className="card" key={index}>
-                            <img src={nft[0]} alt="solpunk" />
-                            <button className="steak" id={index} onClick={(event) => {
-                                event.preventDefault();
-                                setSeen(index + 1);
-                            }
-                            }>Unstake</button>
-                            <p className="border" id={ele.time}>{days + " : " + hours + " : " + minutes + " : " + seconds} </p>
-                            <p className="border" id={nft[1].toString()}>{ele.tokens + " tokens earned"}<img id="tokenimg" src={solpunktoken} alt="the token of solpunks" /></p>
-                            {seen === index + 1 ? <UnstakePopup index={index} time={ele.time} img={nft[0]} mint={nft[1]} close={setSeen} /> : null}
-                        </div>
-                    )
-                }
-            }
-
-            return (
-                <div className="card" key={index}>
-                    <img src={nft[0]} alt="solpunk" />
-                    <button className="steak" id={index} onClick={(event) => {
-                        stake(event, nft[1], wallet.publicKey)
-                        document.getElementById(index).disabled = true;
-                        document.getElementById(index).innerText = "Staked!";                       
-                    }}>Stake</button>
-                </div>
-            )
-        })
-    }
-
 
     useEffect(() => {
-        async function fetchStake() {
-            let address = wallet.publicKey.toString();
-            let res = await fetch(`http://localhost:3001/api/nfts/mypunks/${address}`);
-            res = await res.json();
-            console.log(res);
-            setStaked(res);
-        }
-
         async function fetchNfts() {
-            let datastore = [];
-            const metaplex = Metaplex.make(connection);
-            let myNfts = await metaplex.nfts().findAllByOwner(wallet.publicKey).run();
-            const punks = myNfts.filter(ele => ele.symbol === 'JJ');
-            for (const nft of punks) {
-                let data = await metaplex.nfts().loadNft(nft).run();
-                datastore.push([data.json.image, data.mintAddress])
-            };
+            try {
+                const dataFetch = await fetch('http://localhost:3001/api/nfts/mynfts', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ wallet: publicKey.toString() })
+                });
+                if (!dataFetch.ok) {
+                    throw 'Error Processing Request'
+                }
 
-            setNfts(datastore);
+               const res = await dataFetch.json();
+                if (!res.status) {
+                    //setWords no nfts
+                }
+                setNfts(res.nfts);
+            } catch (e) {
+                console.log(e)
+            }
         }
-
-       fetchStake();
         fetchNfts();
     }, [wallet, connection])
 
@@ -101,31 +57,32 @@ function Walletconnected() {
         return () => clearInterval(interval);
     }, []);
 
-async function stake(event, tokenAddress, walletAddress) {
-    event.preventDefault();
-    console.log(tokenAddress.toString());
-    console.log(walletAddress.toString());
-    const message = new TextEncoder().encode(walletAddress.toString() + ' stakes ' + tokenAddress.toString());
-    const signature = await signMessage(message);
-    const tokenacc = await getAssociatedTokenAddress(tokenAddress, walletAddress);
-    const data = {
-        wallet: walletAddress.toString(),
-        mint: tokenAddress.toString(),
-        tokenacc: tokenacc.toString(),
-        signature: bs58.encode(signature)
+    async function stake(event, tokenAddress) {
+        event.preventDefault();
+        console.log(tokenAddress.toString());
+        const message = new TextEncoder().encode(publicKey.toString() + ' stakes ' + tokenAddress);
+        const signature = await signMessage(message);
+        const tokenacc = await getAssociatedTokenAddress(new PublicKey(tokenAddress), publicKey);
+        const data = {
+            wallet: publicKey.toString(),
+            mint: tokenAddress,
+            tokenacc: tokenacc.toString(),
+            signature: bs58.encode(signature)
+        }
+        const response = await fetch('http://localhost:3001/api/nfts/stake', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        }).then(result => result.json())
+        console.log(response);
     }
-    const response = await fetch('http://localhost:3001/api/nfts/stake', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data)
-    });
-    console.log(response);
-}
+
+
     return (
         <div className="container-column">
-           <div className="buttons" style={{ zIndex: '5'}}>
+            <div className="buttons" style={{ zIndex: '5' }}>
                 <button id="Unstake All" onClick={async (event) => {
                     event.preventDefault();
                     const message = new TextEncoder().encode(wallet.publicKey.toString() + ' unstakes all');
@@ -147,10 +104,47 @@ async function stake(event, tokenAddress, walletAddress) {
                     console.log('tried redeeming all');
                     redeemAll(staked, wallet.publicKey, signature)
                 }}>Redeem All</button>
-            </div> 
+            </div>
             <div className="grid">
-               
-                {list}
+                {nfts ? nfts.map((nft, index) => {
+
+                    if (nft.staked) {
+                        let difftime = (timestamp - nft.time) / 1000;
+                        let timeholder = difftime;
+                        let days = Math.floor(timeholder / 60 / 60 / 24);
+                        timeholder -= days * 60 * 60 * 24;
+                        let hours = Math.floor(timeholder / 60 / 60);
+                        timeholder -= hours * 60 * 60;
+                        let minutes = Math.floor(timeholder / 60);
+                        let seconds = Math.floor(difftime % 60);
+
+                        return (
+                            <div className="card" key={index}>
+                                <img src={nft.link} alt="donke" />
+                                <button className="steak" id={index} onClick={(event) => {
+                                    event.preventDefault();
+                                    setSeen(index + 1);
+                                }
+                                }>Unstake</button>
+                                <p className="border" id={nft.time}>{days + " : " + hours + " : " + minutes + " : " + seconds} </p>
+                                <p className="border" id={nft.mint}>{nft.tokens + " tokens earned"}<img id="tokenimg" src={solpunktoken} alt="the token of hay" /></p>
+                                {seen === index + 1 ? <UnstakePopup index={index} time={nft.time} img={nft.link} mint={nft.mint} close={setSeen} /> : null}
+                            </div>
+                        )
+                    } else {
+                        return (
+                            <div className="card" key={index}>
+                                <img src={nft.link} alt="solpunk" />
+                                <button className="steak" id={index} onClick={(event) => {
+                                    stake(event, nft.mint)
+                                    document.getElementById(index).disabled = true;
+                                    document.getElementById(index).innerText = "Staked!";
+                                }}>Stake</button>
+                            </div>
+                        )
+                    }
+                }
+                ) : null}
             </div>
         </div>
     )

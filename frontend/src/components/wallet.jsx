@@ -17,7 +17,7 @@ const Modal = () => {
 
 export default function Wallet () {
     const network = WalletAdapterNetwork.Mainnet;
-    const endpoint = useMemo(() => clusterApiUrl(network), [network]);
+    const endpoint = useMemo(() => clusterApiUrl(network), [network])
     const wallets = useMemo(
         () => [
             new PhantomWalletAdapter(),

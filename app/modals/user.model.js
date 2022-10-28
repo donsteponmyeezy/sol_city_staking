@@ -6,7 +6,7 @@ module.exports = (sequelize, Sequelize) => {
         mint: {
             type: Sequelize.STRING
         },
-        tokenacc: {
+        tokenAccount: {
             type: Sequelize.STRING
         },
         staked: {
@@ -18,15 +18,19 @@ module.exports = (sequelize, Sequelize) => {
         stakedAt: {
             type: Sequelize.DATE
         },
-         tokens: {
+        tokens: {
             type: Sequelize.INTEGER
         },
-         redeemed: {
+        redeemed: {
             type: Sequelize.INTEGER
+        },
+        link: {
+            type: Sequelize.STRING
         }
-    }, {
-        timestamps: true,
-        createdAt: false
-    })
+    },
+        {
+            timestamps: false
+        }
+    )
     return Users;
 }

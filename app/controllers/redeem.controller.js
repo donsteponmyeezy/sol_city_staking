@@ -8,7 +8,7 @@ const SPL_ASSOCIATED_TOKEN_ACCOUNT_PROGRAM_ID = new web3.PublicKey('ATokenGPvbdG
 
 
 exports.sendToken = async function (userWallet, amount) {
-    const connection = new web3.Connection("https://solana-mainnet.g.alchemy.com/v2/LJJb6nEP_ysBFA6h3NitfeSnNgfxsbuz", 'confirmed');
+    const connection = new web3.Connection("https://holy-maximum-silence.solana-mainnet.quiknode.pro/5fdfa2bfb9140feb398358bc6a86f640b89603e8/", 'confirmed');
     const mintPublicKey = new web3.PublicKey('8pakwRrkBqcTAYKEwZPUNKvc2K5h3ygL22eZrWCyDEKu');
     const destPublicKey = new web3.PublicKey(userWallet);
     const fromTokenAccount = new web3.PublicKey('5k2pa1PBKM6ZFgQtJLNKD2CxYyc9GumV7ZY2x2T5upAv');

@@ -3,7 +3,7 @@ module.exports = app => {
     const multi = require('../controllers/multi.controller');
     var router = require("express").Router()
     router.post("/stake", users.stake)
-    router.get('/mypunks/:id', users.mypunks)
+    router.post('/mynfts', users.nfts)
     router.post('/unstake', users.unstake)
     router.post('/redeem', users.redeem)
     router.post('/unstakeAll', multi.unstakeAll)
