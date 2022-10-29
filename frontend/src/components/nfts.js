@@ -3,7 +3,7 @@ import { getAssociatedTokenAddress } from '@solana/spl-token'
 import { useWallet, useConnection } from "@solana/wallet-adapter-react";
 import { PublicKey } from "@solana/web3.js";
 import UnstakePopup from './unstakePopup';
-import solpunktoken from '../assets/Heads.PNG';
+import solpunktoken from '../assets/hay-token.png';
 import UnstakeAll from "./multi/unstakeAll";
 import StakeAll from "./multi/stakeAll";
 import RedeemAll from "./multi/redeemAll";

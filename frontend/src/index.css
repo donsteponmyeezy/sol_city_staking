@@ -75,6 +75,7 @@ header {
    z-index: 200;
 }
 
+
 #root {
   min-height: 85vh;
   padding-top: 10vh;
@@ -87,7 +88,7 @@ header {
   left: 0;
   opacity: 0.95;
   width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
   background: url("./assets/sol_city_staking.png") no-repeat center center/cover;
   z-index: 0;
 }
@@ -141,6 +142,7 @@ header {
 
 .steak {
   margin-top: 8px;
+  margin-bottom: 0.3em;
   padding: 10px;
   font-size: 15px;
   font-weight: bold;
@@ -161,12 +163,13 @@ header {
 
 .card p {
   background-color: 
-  #333;
+  #1b1b1b;
   border-radius: 4px;
   padding: 8px;
   font-weight: 500;
-  color: #FFFC52;
+  color: white;
   margin-bottom: 0;
+  margin: 0.2em;
 }
 
 
@@ -233,18 +236,21 @@ header {
   max-width: 200px;
   align-self: center;
   background-color: #333;
-  color: #FFFC52;
+  color: white;
   font-size: larger;
   font-weight: 700;
+  transition: all 0.3s;
 }
 
 #popup #overlay2 button:hover {
-  opacity: 0.4;
   cursor: pointer;
+  transform: scale(1.05);
 }
 
 #tokenimg {
   margin-left: 4px;
+  border-radius: 75%;
+  border-width: -1px;
 }
 
 .container-column {
