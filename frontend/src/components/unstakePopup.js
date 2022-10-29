@@ -4,81 +4,82 @@ import bs58 from 'bs58';
 
 export default function UnstakePopup(props) {
     //props .index .timestamp .img .mint
-    const wallet = useWallet();
-    const { signMessage } = useWallet();
+    const { signMessage, publicKey } = useWallet();
 
+    async function unstake(event) {
+        event.preventDefault();
+        const message = new TextEncoder().encode(publicKey.toString() + ' unstakes ' + props.mint);
+        const signature = await signMessage(message);
 
-async function unstake(event, tokenAddress, walletAddress) {
-    event.preventDefault();
-    console.log(tokenAddress);
-    console.log(walletAddress);
-    const message = new TextEncoder().encode(walletAddress + ' unstakes ' + tokenAddress);
-    const signature = await signMessage(message);
+        const response = await fetch('http://localhost:3001/api/nfts/unstake', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                wallet: publicKey.toString(),
+                mint: props.mint,
+                link: props.link,
+                signature: bs58.encode(signature)
+            })
+        });
 
-    const data = {
-        wallet: walletAddress,
-        mint: tokenAddress,
-        signature: bs58.encode(signature)
-    }
-
-    let response = await fetch('http://localhost:3001/api/nfts/unstake', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data)
-    });
-    console.log(response);
-}
-
-
-async function redeem(event, tokenAddress, walletAddress) {
-    event.preventDefault();
-    console.log(tokenAddress);
-    console.log(walletAddress);
-    const message = new TextEncoder().encode(walletAddress + ' redeems ' + tokenAddress);
-    const signature = await signMessage(message);
-
-    const data = {
-        wallet: walletAddress,
-        mint: tokenAddress,
-        signature: bs58.encode(signature)
-    }
-
-    let response = await fetch('http://localhost:3001/api/nfts/redeem', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data)
-    });
-    console.log(response);
-}
-
-          return (
-   <div id="popup">
-     <div id="overlay2">
-     <img src={props.img} alt="solpunk" />
-     <button onClick={(e) => {
-        unstake(e, props.mint, wallet.publicKey.toString());
-        document.getElementById(props.index).disabled= true;
-        document.getElementById(props.index).innerText = "Unstaked!";
-        document.getElementById(props.time).style.display='none';
-       props.close(0);
-     }}>Confirm Unstake</button>
-
-     <button onClick={(e) => {
-        redeem(e, props.mint, wallet.publicKey.toString());
-        document.getElementById(props.mint).innerText = "0 tokens earned";
+        if (!response.ok) {
+            throw 'Error Processing Request';
+        }
+        const result = await response.json();
+        props.setNfts(props.nfts.map((ele, index) => {
+            if (index === props.index) return result.nft;
+            else return ele;
+        }));
         props.close(0);
-     }}>Redeem</button>
+        console.log(result.message);
+    }
 
-     <button onClick={(e) => {
-        e.preventDefault();
-        props.close(0)
-     }}>Cancel</button>
-     </div>
-   </div>
-  )
+
+    async function redeem(event) {
+        event.preventDefault();
+        const message = new TextEncoder().encode(publicKey.toString() + ' redeems ' + props.mint);
+        const signature = await signMessage(message);
+
+        const response = await fetch('http://localhost:3001/api/nfts/redeem', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                wallet: publicKey.toString(),
+                mint: props.mint,
+                signature: bs58.encode(signature)
+            })
+        });
+        if (!response.ok) {
+            throw 'Error Processing Request';
+        }
+        const result = await response.json();
+        props.setNfts(props.nfts.map((ele, index) => {
+            if (index === props.index) {
+                ele.tokens = 0;
+                return ele;
+            } 
+            else return ele;
+        }));
+        props.close(0);
+        console.log(result.message);
+    }
+
+    return (
+        <div id="popup">
+            <div id="overlay2">
+                <img src={props.link} alt="solpunk" />
+                <button onClick={(e) => unstake(e)}>Confirm Unstake</button>
+                <button onClick={(e) => redeem(e)}>Redeem</button>
+                <button onClick={(e) => {
+                    e.preventDefault();
+                    props.close(0)
+                }}>Cancel</button>
+            </div>
+        </div>
+    )
 }
 

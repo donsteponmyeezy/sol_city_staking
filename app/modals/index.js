@@ -16,4 +16,6 @@ const db = {}
 db.Sequelize = Sequelize
 db.sequelize = sequelize
 db.users = require("./user.model.js")(sequelize, Sequelize)
+db.transfers = require('./transfers.model')(sequelize, Sequelize)
+db.updates = require('./updates.model')(sequelize, Sequelize)
 module.exports = db;

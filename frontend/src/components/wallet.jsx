@@ -5,7 +5,7 @@ import { WalletAdapterNetwork } from '@solana/wallet-adapter-base';
 import { PhantomWalletAdapter } from '@solana/wallet-adapter-phantom';
 import { SolflareWalletAdapter } from '@solana/wallet-adapter-solflare';
 import { WalletModalProvider, WalletMultiButton } from '@solana/wallet-adapter-react-ui';
-import Nfts from './nfts';
+import Homepage from './homepage';
 import { clusterApiUrl } from '@solana/web3.js';
 require('@solana/wallet-adapter-react-ui/styles.css');
 
@@ -30,7 +30,7 @@ export default function Wallet () {
         <WalletProvider wallets={wallets} autoConnect>
             <WalletModalProvider>
             <Modal />
-              <Nfts />
+              <Homepage />
             </WalletModalProvider>
         </WalletProvider>
     </ConnectionProvider>
