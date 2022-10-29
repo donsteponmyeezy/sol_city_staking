@@ -1,5 +1,5 @@
 * {
-  font-family: 'Shadows Into Light', cursive;
+  font-family: 'Poppins', sans-serif;
   letter-spacing: 0.1em;
   box-sizing: border-box;
   margin: 0;
@@ -8,7 +8,7 @@
 
 body {
   margin: 0;
-  font-family: 'Shadows Into Light', cursive;
+  font-family: 'roboto';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -69,21 +69,26 @@ a:hover {
   align-items: center;
 }
 
+header {
+   position: fixed;
+   width: 100vw;
+   z-index: 200;
+}
 
 #root {
-  background: url("./assets/sol_city_staking.png") no-repeat center center/cover;
-  min-height: 78vh;
+  min-height: 85vh;
+  padding-top: 10vh;
 }
 
 
 #overlay {
   position: fixed;
-  top: 0;
+  top: 12vh;
   left: 0;
+  opacity: 0.95;
   width: 100vw;
   height: 100vh;
-  background-color: #333;
-  opacity: 0.6;
+  background: url("./assets/sol_city_staking.png") no-repeat center center/cover;
   z-index: 0;
 }
 
@@ -113,22 +118,45 @@ a:hover {
   width: 95vw;
 }
 
+/* width */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #1b1b1b;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #888;
+  transition: 0.6s all;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  cursor: pointer;
+}
+
 .steak {
   margin-top: 8px;
   padding: 10px;
   font-size: 15px;
   font-weight: bold;
-  background-color: #512da8;
+  background-color: #1b1b1b;
+  border: 1px solid white;
   color: white;
   width: 50%;
   justify-self: center;
   align-self: center;
   cursor: pointer;
   border-radius: 5px;
+  transition: all 0.3s;
 }
 
 .steak:hover {
-  opacity: 0.9;
+  transform: scale(1.07);
 }
 
 .card p {
@@ -147,8 +175,10 @@ a:hover {
 .footer {
   background: #333;
   z-index: 5;
-  position: relative;
+  position: fixed;
+  bottom: 0;
   padding: 25px 0;
+  width: 100vw;
 }
 
 .footer .container {
@@ -234,16 +264,18 @@ a:hover {
   font-size: 15px;
   font-weight: bold;
   background-color: 
-  #512da8;
+  #1b1b1b;
   color: #fff;
   justify-self: center;
   align-self: center;
   cursor: pointer;
   border-radius: 5px;
+  border: 1px solid white;
+  transition: all 0.3s;
 }
 
 .buttons button:hover {
-  opacity: 0.9;
+  transform: scale(1.05);
 }
 
 .border {
@@ -252,6 +284,17 @@ a:hover {
 
 #wallet {
   margin-left: 150px;
+}
+
+#wallet div button {
+  font-family: 'Poppins', sans-serif;
+  background-color: #1b1b1b;
+  border: 1px solid white;
+  transition: all 0.3s;
+}
+
+#wallet div button:hover {
+  transform: scale(1.03);
 }
 
 /* Temp fix for multiple wallet button issue */
@@ -311,15 +354,6 @@ a:hover {
     display: block;
   }
 
-  /* #root {
-    background: url("./assets/Heads.PNG")center center/cover;
-    background-size: 85px;
-    min-height: 85vh;
-  } */
-
-  #overlay {
-    opacity: 0.9;
-  }
 }
 
 @media (max-width: 492px) {
