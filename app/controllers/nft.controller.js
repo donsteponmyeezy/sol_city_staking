@@ -127,11 +127,10 @@ exports.nfts = async function (req, res) {
           const nfts = await metaplex.nfts().findAllByOwner({ owner: userPublicKey });
 
           let userNfts = [];
-
           for (const ele of nfts) {
                if (ele.symbol === 'SCG2') {
                     const dbInstance = await Users.findOne({ where: { mint: ele.mintAddress.toString() } })
-                    if (dbInstance.wallet != userPublicKey.toString()) {
+                    if (!dbInstance) {
                          const tokenMint = new web3.PublicKey(ele);
                          const largestAccounts = await connection.getTokenLargestAccounts(tokenMint);
                          const userTokenAccount = largestAccounts.value[0].address.toString();
@@ -142,10 +141,12 @@ exports.nfts = async function (req, res) {
                               link: dbInstance.link
                          });
 
-                         await dbInstance.update({
+                         await Users.update({
                               wallet: userPublicKey.toString(),
                               tokenAccount: userTokenAccount
-                         });
+                         }, { where: {
+                              mint: ele.mintAddress.toString() 
+                         }});
 
                     } else if (dbInstance.staked === 0) {
                          userNfts.push({
