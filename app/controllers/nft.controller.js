@@ -130,7 +130,7 @@ exports.nfts = async function (req, res) {
           for (const ele of nfts) {
                if (ele.symbol === 'SCG2') {
                     const dbInstance = await Users.findOne({ where: { mint: ele.mintAddress.toString() } })
-                    if (!dbInstance) {
+                    if (!dbInstance.wallet) {
                          const tokenMint = new web3.PublicKey(ele);
                          const largestAccounts = await connection.getTokenLargestAccounts(tokenMint);
                          const userTokenAccount = largestAccounts.value[0].address.toString();
