@@ -82,6 +82,15 @@ header {
   padding-top: 10vh;
 }
 
+#wallet-connect {
+  margin-top: 24vh;
+  text-align: center;
+  color: white;
+  position: relative;
+  font-size: large;
+  font-weight: 500;
+}
+
 
 #overlay {
   position: fixed;

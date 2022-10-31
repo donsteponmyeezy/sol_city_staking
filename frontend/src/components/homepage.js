@@ -10,7 +10,7 @@ export default function Homepage(props) {
         )
     } else {
         return (
-        <p>Please Connect Your Wallet</p>
+        <p id="wallet-connect">Please Connect Your Wallet</p>
         )
     }
 }
