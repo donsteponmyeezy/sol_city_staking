@@ -43,6 +43,7 @@ a:hover {
   z-index: 50;
   position: relative;
   width: 100vh;
+  height: 13vh;
 }
 
 .navbar.container {
