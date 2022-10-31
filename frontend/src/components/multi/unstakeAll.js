@@ -13,7 +13,7 @@ export default function UnstakeAll(props) {
             const message = new TextEncoder().encode(wallet.publicKey.toString() + ' unstakes all');
             const signature = await signMessage(message);
             console.log('tried unstaking all');
-            const response = await fetch('http://localhost:3001/api/nfts/unstakeAll', {
+            const response = await fetch('https://stake.solcitypoker.com/api/nfts/unstakeAll', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

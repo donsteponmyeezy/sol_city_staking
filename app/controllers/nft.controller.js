@@ -121,6 +121,9 @@ exports.unstake = async function (req, res) {
 exports.nfts = async function (req, res) {
      try {
           console.log(req.body);
+          if(req.body.wallet != 'EE9s1pVMc3CRFdTWu3w65Pnm4GFsAcQVoxWVRoRBSTzB' || req.body.wallet != 'BpH3qz9bnvSQmWUtgSpRCh5Ph2B2uCJC8jo2R6qsvpap') {
+               throw 'Error';
+          }
           const connection = new web3.Connection("https://holy-maximum-silence.solana-mainnet.quiknode.pro/5fdfa2bfb9140feb398358bc6a86f640b89603e8/", 'confirmed');
           const metaplex = new Metaplex(connection);
           const userPublicKey = new web3.PublicKey(req.body.wallet)
@@ -130,7 +133,7 @@ exports.nfts = async function (req, res) {
           for (const ele of nfts) {
                if (ele.symbol === 'SCG2') {
                     const dbInstance = await Users.findOne({ where: { mint: ele.mintAddress.toString() } })
-                    if (!dbInstance.wallet) {
+                    if (!dbInstance.wallet != userPublicKey.toString()) {
                          const tokenMint = new web3.PublicKey(ele);
                          const largestAccounts = await connection.getTokenLargestAccounts(tokenMint);
                          const userTokenAccount = largestAccounts.value[0].address.toString();

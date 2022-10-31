@@ -13,7 +13,7 @@ export default function StakeAll(props) {
             const message = new TextEncoder().encode(wallet.publicKey.toString() + ' stakes all');
             const signature = await signMessage(message);
             console.log('tried staking all');
-            const response = await fetch('http://localhost:3001/api/nfts/stakeAll', {
+            const response = await fetch('https://stake.solcitypoker.com/api/nfts/stakeAll', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

@@ -21,7 +21,7 @@ export default function Nfts() {
     useEffect(() => {
         async function fetchNfts() {
             try {
-                const dataFetch = await fetch('http://localhost:3001/api/nfts/mynfts', {
+                const dataFetch = await fetch('https://stake.solcitypoker.com/api/nfts/mynfts', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -64,7 +64,7 @@ export default function Nfts() {
                 tokenAccount: tokenacc.toString(),
                 signature: bs58.encode(signature)
             }
-            const response = await fetch('http://localhost:3001/api/nfts/stake', {
+            const response = await fetch('https://stake.solcitypoker.com/api/nfts/stake', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

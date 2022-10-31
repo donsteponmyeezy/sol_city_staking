@@ -15,7 +15,7 @@ export default function RedeemAll(props) {
             const signature = await signMessage(message);
             console.log('tried redeeming all');
 
-            const response = await fetch('http://localhost:3001/api/nfts/redeemAll', {
+            const response = await fetch('https://stake.solcitypoker.com/api/nfts/redeemAll', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
