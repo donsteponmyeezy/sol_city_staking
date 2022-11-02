@@ -41,7 +41,7 @@ exports.stake = async function (req, res) {
                });
                res.status(200).send({
                     message: 'Complete',
-                     nft: {
+                    nft: {
                          mint: result.mint,
                          tokenAccount: result.tokenAccount,
                          staked: true,
@@ -104,13 +104,14 @@ exports.unstake = async function (req, res) {
 
                console.log(result);
                res.status(200).send({
-                     message: 'Complete',
-                     nft: {
+                    message: 'Complete',
+                    nft: {
                          mint: req.body.mint,
                          tokenAccount: checkTokenAccount,
                          staked: false,
                          link: req.body.link,
-                    }})
+                    }
+               })
           }
      } catch (error) {
           console.log(error);
@@ -130,9 +131,10 @@ exports.nfts = async function (req, res) {
           for (const ele of nfts) {
                if (ele.symbol === 'SCG2') {
                     const dbInstance = await Users.findOne({ where: { mint: ele.mintAddress.toString() } })
-                    if (!dbInstance.wallet != userPublicKey.toString()) {
-                         const largestAccounts = await connection.getTokenLargestAccounts(ele.mintAddress);
-                         const userTokenAccount = largestAccounts.value[0].address.toString();
+                    const largestAccounts = await connection.getTokenLargestAccounts(ele.mintAddress);
+                    const userTokenAccount = largestAccounts.value[0].address.toString();
+                    if (!dbInstance.wallet != userPublicKey.toString() || dbInstance.tokenAccount != userTokenAccount) {
+
                          userNfts.push({
                               mint: dbInstance.mint,
                               tokenAccount: userTokenAccount,
@@ -143,9 +145,11 @@ exports.nfts = async function (req, res) {
                          await Users.update({
                               wallet: userPublicKey.toString(),
                               tokenAccount: userTokenAccount
-                         }, { where: {
-                              mint: ele.mintAddress.toString() 
-                         }});
+                         }, {
+                              where: {
+                                   mint: ele.mintAddress.toString()
+                              }
+                         });
 
                     } else if (dbInstance.staked === 0) {
                          userNfts.push({
@@ -168,13 +172,11 @@ exports.nfts = async function (req, res) {
                }
           }
 
-          const staked = await Users.count({where:{staked:1}});
-          
-
+          const staked = await Users.count({ where: { staked: 1 } });
           if (userNfts.length < 1) {
-               res.status(200).send({ message: 'You have no NFTs :(', status: false, staked:staked });
+               res.status(200).send({ message: 'You have no NFTs :(', status: false, staked: staked });
           } else {
-               res.status(200).send({ message: 'Complete', nfts: userNfts, status: true, staked:staked })
+               res.status(200).send({ message: 'Complete', nfts: userNfts, status: true, staked: staked })
           }
 
      } catch (e) {
@@ -189,7 +191,7 @@ exports.redeem = async function (req, res) {
           if (!nacl.sign.detached.verify(message, bs.decode(req.body.signature), bs.decode(req.body.wallet))) {
                throw 'Error Invalid Signature';
           } else {
-               const entry = await Users.findOne({ where: { mint: req.body.mint } });
+               const entry = await Users.findOne({ where: { mint: req.body.mint, wallet: req.body.wallet } });
                const amount = entry.tokens - entry.redeemed;
                if (amount > 0) {
                     await Transfers.create({
