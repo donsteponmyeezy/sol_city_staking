@@ -39,7 +39,7 @@ export default function Nfts() {
                     //setWords no nfts
                 }
                 setNfts(res.nfts);
-                setStaked(+(res.staked / 7777));
+                setStaked(+(res.staked));
             } catch (e) {
                 console.log(e)
             }
@@ -100,8 +100,8 @@ export default function Nfts() {
                 <RedeemAll nfts={nfts} setNfts={setNfts} />
             </div>
             {staked ? <div id="progress-status">
-                <div id="progress-bar" className="btn-grad" style={{ width:   ({staked} * 100) + '%'}}>
-                    <div>{staked} + ' Staked' </div>
+                <div id="progress-bar" className="btn-grad" style={{ width: (staked / 7777 * 100) + '%'}}>
+                    <div>{staked.toPrecision(4)}/7777 Staked </div>
                 </div>
             </div>
                 : null}
