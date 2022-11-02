@@ -6,6 +6,7 @@ const bs = require('bs58');
 const nacl = require('tweetnacl');
 const Users = db.users;
 const Transfers = db.transfers;
+const Updates = db.updates;
 
 exports.stake = async function (req, res) {
      try {
@@ -17,9 +18,23 @@ exports.stake = async function (req, res) {
                const tokenMint = new web3.PublicKey(req.body.mint);
                const largestAccounts = await connection.getTokenLargestAccounts(tokenMint);
                const checkTokenAccount = largestAccounts.value[0].address.toString();
+               const user = await Users.findOne({
+                    where: {
+                         wallet: req.body.wallet,
+                         mint: req.body.mint,
+                         tokenAccount: checkTokenAccount,
+                         staked: 0
+                    }
+               })
                if (checkTokenAccount != req.body.tokenAccount) {
                     throw 'Error matching token account';
                }
+               await Updates.create({
+                    mint: req.body.mint,
+                    action: req.body.wallet + ' Donkey staked',
+                    update: 'Prev tokens ' + user.tokens + ' Prev redeemed ' + user.redeemed + ' staked at ' + user.stakedAt,
+                    time: new Date()
+               })
                await Users.update({
                     staked: 1,
                     unstaked: 'null',
@@ -78,7 +93,12 @@ exports.unstake = async function (req, res) {
                          amount: amount,
                          paid: 0
                     });
-
+                    await Updates.create({
+                         mint: req.body.mint,
+                         action: req.body.wallet + ' Donkey Unstaked',
+                         update: 'Prev tokens ' + data.tokens + ' Prev redeemed ' + data.redeemed + ' staked at ' + data.stakedAt,
+                         time: new Date()
+                    })
                     await Users.update({
                          redeemed: data.tokens
                     }, {

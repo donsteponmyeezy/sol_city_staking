@@ -5,6 +5,7 @@ const bs = require('bs58');
 const nacl = require('tweetnacl');
 const Users = db.users;
 const Transfers = db.transfers;
+const Updates = db.updates;
 
 exports.stakeAll = async function (req, res) {
      try {
@@ -18,6 +19,20 @@ exports.stakeAll = async function (req, res) {
                     const tokenMint = new web3.PublicKey(ele.mint);
                     const largestAccounts = await connection.getTokenLargestAccounts(tokenMint);
                     const checkTokenAccount = largestAccounts.value[0].address.toString();
+                    const user = await Users.findOne({
+                         where: {
+                              wallet: req.body.wallet,
+                              mint: ele.mint,
+                              tokenAccount: checkTokenAccount,
+                              staked: 0
+                         }
+                    })
+                    await Updates.create({
+                         mint: ele.mint,
+                         action: req.body.wallet + ' Donkey staked',
+                         update: 'Prev tokens ' + user.tokens + ' Prev redeemed ' + user.redeemed + ' staked at ' + user.stakedAt,
+                         time: new Date()
+                    })
                     await Users.update({
                          staked: 1,
                          unstaked: 'null',
@@ -72,6 +87,12 @@ exports.unstakeAll = async function (req, res) {
                     const largestAccounts = await connection.getTokenLargestAccounts(tokenMint);
                     const checkTokenAccount = largestAccounts.value[0].address.toString();
                     const nft = await Users.findOne({ where: { wallet: req.body.wallet, staked: 1, mint: ele.mint } });
+                    await Updates.create({
+                         mint: nft.mint,
+                         action: req.body.wallet + ' Donkey Unstaked',
+                         update: 'Prev tokens ' + nft.tokens + ' Prev redeemed ' + nft.redeemed + ' staked at ' + nft.stakedAt,
+                         time: new Date()
+                    })
                     if (nft.tokenAccount === checkTokenAccount) {
                          if (nft.tokens - nft.redeemed > 0) {
                               amount += nft.tokens - nft.redeemed;
