@@ -123,7 +123,7 @@ export default function Nfts() {
 
                         return (
                             <div className="card" key={index}>
-                                <img src={nft.link} alt="solpunk" />
+                                <img src={nft.link} alt="donke" />
                                 <button className="steak" id={index}
                                  onClick={(event) => {stake(event, nft.mint, index)}}>Stake</button>
                             </div>
