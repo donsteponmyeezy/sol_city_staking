@@ -23,7 +23,7 @@ export default function Nfts() {
         async function fetchNfts() {
             try {
                 // const dataFetch = await fetch('https://stake.solcitypoker.com/api/nfts/mynfts', {
-                    const dataFetch = await fetch('http://localhost:3005/api/nfts/mynfts', {
+                const dataFetch = await fetch('http://localhost:3005/api/nfts/mynfts', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -39,7 +39,7 @@ export default function Nfts() {
                     //setWords no nfts
                 }
                 setNfts(res.nfts);
-                setStaked(res.staked);
+                setStaked(+(res.staked / 7777));
             } catch (e) {
                 console.log(e)
             }
@@ -68,7 +68,7 @@ export default function Nfts() {
                 signature: bs58.encode(signature)
             }
             // const response = await fetch('https://stake.solcitypoker.com/api/nfts/stake', {
-               const  response = await fetch('http://localhost:3005/api/nfts/stake', {
+            const response = await fetch('http://localhost:3005/api/nfts/stake', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -82,7 +82,7 @@ export default function Nfts() {
 
             const result = await response.json();
             setNfts(nfts.map((ele, index) => {
-                if(index === indexHolder) return result.nft;
+                if (index === indexHolder) return result.nft;
                 else return ele;
             }))
         } catch (e) {
@@ -99,11 +99,12 @@ export default function Nfts() {
                 <StakeAll nfts={nfts} setNfts={setNfts} />
                 <RedeemAll nfts={nfts} setNfts={setNfts} />
             </div>
-            <div id="progress-status">
-                <div id="progress-bar" className="btn-grad" style={{width: `${(staked / 7777) * 100}%`}}>
-                    <div>{staked ? (staked/7777) + ' Staked' : null }</div>
+            {staked ? <div id="progress-status">
+                <div id="progress-bar" className="btn-grad" style={{ width:   ({staked} * 100) + '%'}}>
+                    <div>{staked} + ' Staked' </div>
                 </div>
             </div>
+                : null}
             <div className="grid">
                 {nfts ? nfts.map((nft, index) => {
 
@@ -130,7 +131,7 @@ export default function Nfts() {
                             <div className="card" key={index}>
                                 <img src={nft.link} alt="donke" />
                                 <button className="steak" id={index}
-                                 onClick={(event) => {stake(event, nft.mint, index)}}>Stake</button>
+                                    onClick={(event) => { stake(event, nft.mint, index) }}>Stake</button>
                             </div>
                         )
                     }
