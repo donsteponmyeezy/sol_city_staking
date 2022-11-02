@@ -121,9 +121,6 @@ exports.unstake = async function (req, res) {
 exports.nfts = async function (req, res) {
      try {
           console.log(req.body);
-          if(req.body.wallet != 'EE9s1pVMc3CRFdTWu3w65Pnm4GFsAcQVoxWVRoRBSTzB' || req.body.wallet != 'BpH3qz9bnvSQmWUtgSpRCh5Ph2B2uCJC8jo2R6qsvpap') {
-               throw 'Error';
-          }
           const connection = new web3.Connection("https://holy-maximum-silence.solana-mainnet.quiknode.pro/5fdfa2bfb9140feb398358bc6a86f640b89603e8/", 'confirmed');
           const metaplex = new Metaplex(connection);
           const userPublicKey = new web3.PublicKey(req.body.wallet)
@@ -134,8 +131,7 @@ exports.nfts = async function (req, res) {
                if (ele.symbol === 'SCG2') {
                     const dbInstance = await Users.findOne({ where: { mint: ele.mintAddress.toString() } })
                     if (!dbInstance.wallet != userPublicKey.toString()) {
-                         const tokenMint = new web3.PublicKey(ele);
-                         const largestAccounts = await connection.getTokenLargestAccounts(tokenMint);
+                         const largestAccounts = await connection.getTokenLargestAccounts(ele.mintAddress);
                          const userTokenAccount = largestAccounts.value[0].address.toString();
                          userNfts.push({
                               mint: dbInstance.mint,
@@ -172,10 +168,13 @@ exports.nfts = async function (req, res) {
                }
           }
 
+          const staked = await Users.count({where:{staked:1}});
+          
+
           if (userNfts.length < 1) {
-               res.status(200).send({ message: 'You have no NFTs :(', status: false });
+               res.status(200).send({ message: 'You have no NFTs :(', status: false, staked:staked });
           } else {
-               res.status(200).send({ message: 'Complete', nfts: userNfts, status: true })
+               res.status(200).send({ message: 'Complete', nfts: userNfts, status: true, staked:staked })
           }
 
      } catch (e) {

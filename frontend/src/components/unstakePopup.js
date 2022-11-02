@@ -11,7 +11,8 @@ export default function UnstakePopup(props) {
         const message = new TextEncoder().encode(publicKey.toString() + ' unstakes ' + props.mint);
         const signature = await signMessage(message);
 
-        const response = await fetch('https://stake.solcitypoker.com/api/nfts/unstake', {
+        // const response = await fetch('https://stake.solcitypoker.com/api/nfts/unstake', {
+            const response = await fetch('http://localhost:3005/api/nfts/unstake', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -42,7 +43,8 @@ export default function UnstakePopup(props) {
         const message = new TextEncoder().encode(publicKey.toString() + ' redeems ' + props.mint);
         const signature = await signMessage(message);
 
-        const response = await fetch('https://stake.solcitypoker.com/api/nfts/redeem', {
+        // const response = await fetch('https://stake.solcitypoker.com/api/nfts/redeem', {
+            const response = await fetch('http://localhost:3005/api/nfts/redeem', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

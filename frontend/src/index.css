@@ -43,7 +43,7 @@ a:hover {
   z-index: 50;
   position: relative;
   width: 100vh;
-  height: 13vh;
+  min-height: 10vh;
 }
 
 .navbar.container {
@@ -56,9 +56,11 @@ a:hover {
 
 #logo {
   display: block;
-  width: 10em;
+  height: 6em;
   padding: 15px 0;
   margin: 0 5em;
+  flex: 1;
+  flex-grow: 0;
 }
 
 .navbar ul li {
@@ -79,7 +81,9 @@ header {
 
 #root {
   min-height: 85vh;
-  padding-top: 10vh;
+  position: absolute;
+  top: 10vh;
+  width: 99vw;
 }
 
 #wallet-connect {
@@ -94,7 +98,7 @@ header {
 
 #overlay {
   position: fixed;
-  top: 12vh;
+  top: 10vh;
   left: 0;
   opacity: 0.95;
   width: 100vw;
@@ -271,7 +275,7 @@ header {
 }
 
 .buttons {
-  margin: 80px 0;
+  margin: 80px 0 40px;
 }
 
 .buttons button {
@@ -313,6 +317,44 @@ header {
   transform: scale(1.03);
 }
 
+#progress-bar {
+  width: 85%;
+  height: 40px;
+  border-radius: 5px;
+  /* background-color: #b753af; */
+  text-align: left;
+  padding: 8px;
+  font-weight: 600;
+}
+
+         
+.btn-grad {
+  background-image: linear-gradient(to right, #DA22FF 0%, #9733EE  51%, #DA22FF  100%);
+  text-align: center;
+  text-transform: uppercase;
+  transition: 0.5s;
+  background-size: 200% auto;
+  color: white;            
+  box-shadow: 0 0 20px #eee;
+  border-radius: 10px;
+  display: block;
+}
+
+.btn-grad:hover {
+  background-position: right center; /* change the direction of the change here */
+  color: #fff;
+  text-decoration: none;
+}
+
+
+#progress-status {
+  width: 30%;
+  min-height: 35px;
+  border-radius: 5px;
+  background-color: #cecece;
+  margin-bottom: 40px;
+}
+
 /* Temp fix for multiple wallet button issue */
 
 /* button.wallet-adapter-button.wallet-adapter-button-trigger:nth-child(2) {
@@ -339,29 +381,57 @@ header {
   }
 }
 
+@media(max-width: 1235px) {
+  
+  #progress-bar {
+    font-size: 0.8em;
+    padding: 12px 8px 8px;
+  }
+
+  body > header > div > ul > li > a {
+    font-size: 0.85em;
+  }
+  body > header > div > ul > li:nth-child(3) > a {
+    width: 130px;
+  }
+  #wallet {
+    margin-left: 50px;
+  }
+}
+
+@media(max-width: 1025px) {
+  #progress-bar {
+    font-size: 0.6em;
+    padding: 14px 0 12px 6px;
+  }
+  #wallet {
+    margin-left: 10px;
+  }
+}
+
 @media (max-width: 996px) {
   .grid {
     grid-template-columns: repeat(3, 1fr);
   }
 
   .navbar .container #logo {
-    width: 150px;
+    width: 120px;
   }
 
   .navbar ul li {
-    padding: 0.4em;
+    padding: 0.2em;
   }
 
   #wallet {
     margin-left: 5px;
   }
+  #wallet div button {
+    font-size: 0.7em;
+
+  }
 }
 
-@media (max-width: 725px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+@media(max-width: 785px) {
   .navbar ul li {
     display: none;
   }
@@ -372,9 +442,59 @@ header {
 
 }
 
+@media (max-width: 725px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #progress-bar {
+    padding: 14px;
+    height: 40px;
+    transition: all 0.4s;
+  }
+
+  #progress-status {
+    width: 50%;
+    min-height: 40px;
+    margin-bottom: 40px;
+    transition: all 0.4s;
+  }
+}
+
+@media (max-width: 615px) {
+  #progress-status {
+    width: 60%;
+  }
+}
+
+@media(max-width: 540px) {
+  #wallet button {
+    font-size: 0.7em;
+  }
+  #wallet button i {
+    height: 0.7em;
+  }
+}
+
 @media (max-width: 492px) {
+  #progress-status {
+    width: 65%;
+  }
   .grid {
     grid-template-columns: repeat(1, 1fr);
+  }
+  .buttons button {
+    padding: 12px;
+    font-size: 0.8em;
+  }
+}
+
+
+@media (max-width: 400px) {
+  #progress-bar {
+    padding: 16px 12px 12px;
+    height: 40px;
+    font-size: 0.5em;
   }
 }
 

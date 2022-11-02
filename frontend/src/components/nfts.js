@@ -17,12 +17,13 @@ export default function Nfts() {
     const { connection } = useConnection();
     const [timestamp, setTimestamp] = useState(null);
     const [seen, setSeen] = useState(0);
-    const [staked, setStaked] = useState(0);
+    const [staked, setStaked] = useState(null);
 
     useEffect(() => {
         async function fetchNfts() {
             try {
-                const dataFetch = await fetch('https://stake.solcitypoker.com/api/nfts/mynfts', {
+                // const dataFetch = await fetch('https://stake.solcitypoker.com/api/nfts/mynfts', {
+                    const dataFetch = await fetch('http://localhost:3005/api/nfts/mynfts', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -38,6 +39,7 @@ export default function Nfts() {
                     //setWords no nfts
                 }
                 setNfts(res.nfts);
+                setStaked(res.staked);
             } catch (e) {
                 console.log(e)
             }
@@ -65,7 +67,8 @@ export default function Nfts() {
                 tokenAccount: tokenacc.toString(),
                 signature: bs58.encode(signature)
             }
-            const response = await fetch('https://stake.solcitypoker.com/api/nfts/stake', {
+            // const response = await fetch('https://stake.solcitypoker.com/api/nfts/stake', {
+               const  response = await fetch('http://localhost:3005/api/nfts/stake', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -91,13 +94,15 @@ export default function Nfts() {
 
     return (
         <div className="container-column">
-            <div id="progress-status">
-                <div id="progress-bar" className="btn-grad" style={{width: `${(0 / 7777) * 100}%`}}></div>
-            </div>
             <div className="buttons" style={{ zIndex: '5' }}>
                 <UnstakeAll nfts={nfts} setNfts={setNfts} />
                 <StakeAll nfts={nfts} setNfts={setNfts} />
                 <RedeemAll nfts={nfts} setNfts={setNfts} />
+            </div>
+            <div id="progress-status">
+                <div id="progress-bar" className="btn-grad" style={{width: `${(staked / 7777) * 100}%`}}>
+                    <div>{staked ? (staked/7777) + ' Staked' : null }</div>
+                </div>
             </div>
             <div className="grid">
                 {nfts ? nfts.map((nft, index) => {
