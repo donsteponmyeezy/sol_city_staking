@@ -120,7 +120,7 @@ export default function Nfts() {
                                 }
                                 }>Unstake</button>
 
-                                <p className="border" > {timeHolder.days + " : " + timeHolder.hours + " : " + timeHolder.minutes.toPrecision(2) + " : " + timeHolder.seconds} </p>
+                                <p className="border" > {timeHolder.days + " : " + timeHolder.hours + " : " + timeHolder.minutes + " : " + timeHolder.seconds} </p>
                                 <p className="border" > {nft.tokens + " tokens earned"} <img id="tokenimg" src={solpunktoken} alt="the token of hay" /> </p>
                                 {seen === index + 1 ? <UnstakePopup index={index} link={nft.link} mint={nft.mint} nfts={nfts} setNfts={setNfts} close={setSeen} /> : null}
                             </div>

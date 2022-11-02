@@ -9,8 +9,8 @@ export default function timer(timestamp) {
     const data = {
         days: days < 10 ? '0' + days : days,
         hours: hours < 10 ? '0' + hours : hours,
-        days: minutes < 10 ? '0' + minutes : minutes,
-        days: seconds < 10 ? '0' + seconds : seconds
+        minutes: minutes < 10 ? '0' + minutes : minutes,
+        seconds: seconds < 10 ? '0' + seconds : seconds
     }
     return ({ days: data.days, hours: data.hours, minutes: data.minutes, seconds: data.seconds })
 }
