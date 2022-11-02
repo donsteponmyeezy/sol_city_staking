@@ -17,6 +17,7 @@ export default function Nfts() {
     const { connection } = useConnection();
     const [timestamp, setTimestamp] = useState(null);
     const [seen, setSeen] = useState(0);
+    const [staked, setStaked] = useState(0);
 
     useEffect(() => {
         async function fetchNfts() {
@@ -90,6 +91,9 @@ export default function Nfts() {
 
     return (
         <div className="container-column">
+            <div id="progress-status">
+                <div id="progress-bar" className="btn-grad" style={{width: `${(0 / 7777) * 100}%`}}></div>
+            </div>
             <div className="buttons" style={{ zIndex: '5' }}>
                 <UnstakeAll nfts={nfts} setNfts={setNfts} />
                 <StakeAll nfts={nfts} setNfts={setNfts} />
