@@ -15,8 +15,8 @@ async function main() {
     
     for (const ele of data) {
         const holder = await connection.getSignaturesForAddress(new web3.PublicKey(ele.mint), { limit: 1});
-        const stakeDate = new Date(ele.stakedAt);
-        if(holder[0].blockTime > stakeDate.valueOf()) {
+        const stakeDate = Date.parse(ele.stakedAt);
+        if(holder[0].blockTime > stakeDate) {
             await Updates.create({
                 mint: ele.mint,
                 action: ele.wallet + ' Donkey Moved',
@@ -32,11 +32,11 @@ async function main() {
                 }
             })
         };
-        const timeStaked = new Date(ele.stakedAt).getTime();
-        const difftime = time - timeStaked;
-        const days = Math.floor(difftime / 1000 / 60 / 60 / 24);
+        const difftime = (time - stakeDate) / 1000;
+        const days = Math.floor(difftime / 60 / 60 / 24);
 
-        if (days  * 30 > ele.tokens * 30) {
+        if (days  * 30 > ele.tokens) {
+            console.log(ele.mint)
             await Users.update({
                 tokens: days * 30 
             }, {
@@ -46,8 +46,6 @@ async function main() {
                 }
             })
         };
-
-        
 
     }
 }

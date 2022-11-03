@@ -153,7 +153,7 @@ exports.nfts = async function (req, res) {
                     const dbInstance = await Users.findOne({ where: { mint: ele.mintAddress.toString() } })
                     const largestAccounts = await connection.getTokenLargestAccounts(ele.mintAddress);
                     const userTokenAccount = largestAccounts.value[0].address.toString();
-                    if (!dbInstance.wallet != userPublicKey.toString() || dbInstance.tokenAccount != userTokenAccount) {
+                    if (dbInstance.wallet != userPublicKey.toString() || dbInstance.tokenAccount != userTokenAccount) {
 
                          userNfts.push({
                               mint: dbInstance.mint,
