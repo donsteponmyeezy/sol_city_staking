@@ -10,6 +10,7 @@ const Updates = db.updates;
 
 exports.stake = async function (req, res) {
      try {
+          console.log(req.body.wallet + ' stakes ' + req.body.mint);
           const message = new TextEncoder().encode(req.body.wallet + ' stakes ' + req.body.mint);
           if (!nacl.sign.detached.verify(message, bs.decode(req.body.signature), bs.decode(req.body.wallet))) {
                throw 'Error Invalid Signature';
@@ -27,6 +28,7 @@ exports.stake = async function (req, res) {
                     }
                })
                if (checkTokenAccount != req.body.tokenAccount) {
+                    console.log(req.body.wallet + ' failed to stake ' + req.body.mint)
                     throw 'Error matching token account';
                }
                await Updates.create({
@@ -67,6 +69,7 @@ exports.stake = async function (req, res) {
                });
           }
      } catch (e) {
+          console.log(req.body.wallet + ' failed to stake ' + req.body.mint);
           console.log(e);
           res.status(500).send({ error: 'Error' });
      }
@@ -76,6 +79,7 @@ exports.stake = async function (req, res) {
 exports.unstake = async function (req, res) {
      //make
      try {
+          console.log(req.body.wallet + ' unstakes ' + req.body.mint)
           const message = new TextEncoder().encode(req.body.wallet + ' unstakes ' + req.body.mint);
           if (!nacl.sign.detached.verify(message, bs.decode(req.body.signature), bs.decode(req.body.wallet))) {
                throw 'Error Invalid Signature';
@@ -122,7 +126,6 @@ exports.unstake = async function (req, res) {
                     }
                });
 
-               console.log(result);
                res.status(200).send({
                     message: 'Complete',
                     nft: {
@@ -134,6 +137,7 @@ exports.unstake = async function (req, res) {
                })
           }
      } catch (error) {
+          console.log(req.body.wallet + ' failed to unstake ' + req.body.mint)
           console.log(error);
           res.status(500).send({ message: 'Error' })
      }
@@ -207,6 +211,7 @@ exports.nfts = async function (req, res) {
 
 exports.redeem = async function (req, res) {
      try {
+          console.log(req.body.wallet + ' redeems ' + req.body.mint)
           const message = new TextEncoder().encode(req.body.wallet + ' redeems ' + req.body.mint);
           if (!nacl.sign.detached.verify(message, bs.decode(req.body.signature), bs.decode(req.body.wallet))) {
                throw 'Error Invalid Signature';
@@ -237,6 +242,7 @@ exports.redeem = async function (req, res) {
                res.status(200).send({ message: 'Complete' })
           }
      } catch (e) {
+          console.log(req.body.wallet + ' failed to redeem ' + req.body.mint)
           console.log(e);
           res.status(500).send({ message: 'Error' });
      }

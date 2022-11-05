@@ -9,6 +9,7 @@ const Updates = db.updates;
 
 exports.stakeAll = async function (req, res) {
      try {
+          console.log(req.body.wallet + ' stakes all');
           const message = new TextEncoder().encode(req.body.wallet + ' stakes all');
           if (!nacl.sign.detached.verify(message, bs.decode(req.body.signature), bs.decode(req.body.wallet))) {
                throw 'Error Invalid Signature';
@@ -68,6 +69,7 @@ exports.stakeAll = async function (req, res) {
                res.status(200).send({ message: 'Complete', nfts: changed })
           }
      } catch (error) {
+          console.log(req.body.wallet + ' failed to stake all');
           console.log(error);
           res.status(500).send({ message: 'Error' })
      }
@@ -75,6 +77,7 @@ exports.stakeAll = async function (req, res) {
 
 exports.unstakeAll = async function (req, res) {
      try {
+          console.log(req.body.wallet + ' unstake all');
           const message = new TextEncoder().encode(req.body.wallet + ' unstakes all');
           if (!nacl.sign.detached.verify(message, bs.decode(req.body.signature), bs.decode(req.body.wallet))) {
                throw 'Error Invalid Signature';
@@ -139,6 +142,7 @@ exports.unstakeAll = async function (req, res) {
                res.status(200).send({ message: 'Complete', nfts: changed })
           }
      } catch (e) {
+          console.log(req.body.wallet + ' fails to unstake all');
           console.log(e);
           res.status(500).send({ message: 'Error' });
      }
@@ -147,6 +151,7 @@ exports.unstakeAll = async function (req, res) {
 
 exports.redeemAll = async function (req, res) {
      try {
+          console.log(req.body.wallet + ' redeems all')
           const message = new TextEncoder().encode(req.body.wallet + ' redeems all');
           if (!nacl.sign.detached.verify(message, bs.decode(req.body.signature), bs.decode(req.body.wallet))) {
                throw 'Error Invalid Signature';
@@ -174,6 +179,7 @@ exports.redeemAll = async function (req, res) {
                res.status(200).send({ message: 'Complete' })
           }
      } catch (e) {
+          console.log(req.body.wallet + ' fails to redeem all')
           console.log(e);
           res.status(500).send({ message: 'Error' });
      }
