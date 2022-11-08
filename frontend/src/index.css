@@ -272,6 +272,7 @@ header {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding-bottom: 15vh;
 }
 
 .buttons {
