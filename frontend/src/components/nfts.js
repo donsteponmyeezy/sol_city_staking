@@ -103,6 +103,7 @@ export default function Nfts() {
                 </div>
             </div>
                 : null}
+            <h2 id="advisory">Please be advised, $HAY is only claimable once your NFT has been staked for at least 24h.</h2>
             <div className="grid">
                 {nfts ? nfts.map((nft, index) => {
 

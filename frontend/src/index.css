@@ -356,6 +356,17 @@ header {
   margin-bottom: 40px;
 }
 
+#advisory {
+  font-size: 1em;
+  color: white;
+  padding: 10px;
+  background-color: #1b1b1b;
+  border: 1px solid white;
+  border-radius: 10px;
+  margin: 0 10px 10px;
+  text-align: center;
+}
+
 /* Temp fix for multiple wallet button issue */
 
 /* button.wallet-adapter-button.wallet-adapter-button-trigger:nth-child(2) {
@@ -407,6 +418,9 @@ header {
   }
   #wallet {
     margin-left: 10px;
+  }
+  #advisory {
+    font-size: 0.8em;
   }
 }
 
@@ -511,3 +525,5 @@ header {
     padding: 0.3em;
   }
 }
+
+
