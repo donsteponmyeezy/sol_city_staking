@@ -130,7 +130,6 @@ exports.unstakeAll = async function (req, res) {
                }
 
                if (amount > 0) {
-
                     await Transfers.create({
                          wallet: req.body.wallet,
                          amount: amount,

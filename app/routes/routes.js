@@ -9,6 +9,7 @@ module.exports = app => {
     router.post('/unstakeAll', multi.unstakeAll)
     router.post('/redeemAll', multi.redeemAll)
     router.post('/stakeAll', multi.stakeAll)
+    router.post('/retry', users.retry);
 
     app.use('/api/nfts', router)
 }

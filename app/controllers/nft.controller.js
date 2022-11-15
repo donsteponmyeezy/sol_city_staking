@@ -248,3 +248,13 @@ exports.redeem = async function (req, res) {
      }
 }
 
+exports.retry = async function (req, res) {
+     try {
+          const entry = await Transfers.findOne({ where: { wallet: req.body.wallet, paid: 0 }});
+          await redeemer.sendToken(entry.wallet, entry.amount)
+     } catch (e) {
+          console.log('Failed transfer for ' + req.body.wallet);
+     }
+
+     res.end();
+}
