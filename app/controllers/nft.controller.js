@@ -166,9 +166,19 @@ exports.nfts = async function (req, res) {
                               link: dbInstance.link
                          });
 
+                         await Updates.create({
+                              mint: dbInstance.mint,
+                              action: req.body.wallet + ' Donkey New Owner',
+                              update: 'Prev tokens ' + dbInstance.tokens + ' Prev redeemed ' + dbInstance.redeemed + ' staked at ' + dbInstance.stakedAt,
+                              time: new Date()
+                         })
+
                          await Users.update({
                               wallet: userPublicKey.toString(),
-                              tokenAccount: userTokenAccount
+                              tokenAccount: userTokenAccount,
+                              staked: 0,
+                              tokens: 0,
+                              redeemed: 0
                          }, {
                               where: {
                                    mint: ele.mintAddress.toString()
@@ -250,7 +260,7 @@ exports.redeem = async function (req, res) {
 
 exports.retry = async function (req, res) {
      try {
-          const entry = await Transfers.findOne({ where: { wallet: req.body.wallet, paid: 0 }});
+          const entry = await Transfers.findOne({ where: { wallet: req.body.wallet, paid: 0 } });
           await redeemer.sendToken(entry.wallet, entry.amount)
      } catch (e) {
           console.log('Failed transfer for ' + req.body.wallet);
