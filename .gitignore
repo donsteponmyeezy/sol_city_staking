@@ -132,3 +132,8 @@ dist
 app/config/id.json
 donkesgen2.json
 test.js
+app/cronjobs/airdropScript.js
+app/cronjobs/fixscript.js
+app/cronjobs/missed.json
+app/cronjobs/previousData.json
+app/cronjobs/testData.json

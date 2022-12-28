@@ -109,7 +109,8 @@ export default function Nfts() {
 
                     if (nft.staked) {
                         const timeHolder = timer((timestamp - nft.time) / 1000);
-                        const earned = nft.tokens + (+(timeHolder.hours) * 1.25);
+                        //tokens earned are based off per hour with 15 tokens / 24 hours = 0.625 per hour
+                        const earned = nft.tokens + (+(timeHolder.hours) * 0.625);
                         return (
                             <div className="card" key={index}>
                                 <img src={nft.link} alt="donke" />

@@ -36,10 +36,11 @@ async function main() {
         const days = Math.floor(difftime / 60 / 60 / 24);
 
         //if (days  * 30 > ele.tokens) {
-            if (days  * 15 > ele.tokens) {
+            if (days * 15 > ele.tokens) {
             console.log(ele.mint)
             await Users.update({
-                tokens: days * 30 
+                //change here too
+                tokens: days * 15 
             }, {
                 where: {
                     mint: ele.mint,
